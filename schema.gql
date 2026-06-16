@@ -1,0 +1,34 @@
+# Définition du type Film
+type Movie {
+  id: ID!
+  title: String!
+  description: String!
+}
+
+# Définition du type Série (C'est ce qui manquait !)
+type TVShow {
+  id: ID!
+  title: String!
+  description: String!
+}
+
+# Définition des requêtes de lecture (Queries)
+type Query {
+  movie(id: ID!): Movie
+  movies: [Movie]
+  tvShow(id: ID!): TVShow
+  tvShows: [TVShow]
+}
+
+# Définition des opérations d'écriture (Mutations)
+type Mutation {
+  # CRUD Films
+  createMovie(title: String!, description: String!): Movie
+  updateMovie(id: ID!, title: String, description: String): Movie
+  deleteMovie(id: ID!): String
+
+  # CRUD Séries
+  createTvShow(title: String!, description: String!): TVShow
+  updateTvShow(id: ID!, title: String, description: String): TVShow
+  deleteTvShow(id: ID!): String
+}

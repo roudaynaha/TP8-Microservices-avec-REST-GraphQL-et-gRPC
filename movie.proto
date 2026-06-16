@@ -1,0 +1,35 @@
+syntax = "proto3";
+package movie;
+
+message Movie {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+}
+
+message MovieInput {
+  string title = 1;
+  string description = 2;
+}
+
+message GetMovieRequest {
+  string movie_id = 1;
+}
+
+message DeleteMovieResponse {
+  string message = 1;
+}
+
+message SearchMoviesResponse {
+  repeated Movie movies = 1;
+}
+
+message Empty {}
+
+service MovieService {
+  rpc GetMovie (GetMovieRequest) returns (Movie);
+  rpc SearchMovies (Empty) returns (SearchMoviesResponse);
+  rpc CreateMovie (MovieInput) returns (Movie);
+  rpc UpdateMovie (Movie) returns (Movie); // Ici l'objet Movie contient l'id
+  rpc DeleteMovie (GetMovieRequest) returns (DeleteMovieResponse);
+}
